@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-cloud text-slate-700 font-body antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  @apply bg-amber text-pine-deep;
+}
+
+/* ── Accessibility ────────────────────────────────────── */
+:focus-visible {
+  outline: 3px solid #1e7a46;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Signature: degree-mark eyebrow (color set per-usage) ── */
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em];
+}
+.eyebrow::before {
+  content: "°";
+  @apply text-base leading-none font-display;
+}
+
+/* ── Hero entrance stagger (CSS-only, no JS on LCP path) ── */
+.stagger > * {
+  animation: fade-up 0.6s cubic-bezier(0.21, 0.6, 0.35, 1) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0s; }
+.stagger > *:nth-child(2) { animation-delay: 0.08s; }
+.stagger > *:nth-child(3) { animation-delay: 0.16s; }
+.stagger > *:nth-child(4) { animation-delay: 0.24s; }
+.stagger > *:nth-child(5) { animation-delay: 0.32s; }
+.stagger > *:nth-child(6) { animation-delay: 0.4s; }
+.stagger > *:nth-child(7) { animation-delay: 0.48s; }
+
+/* ── CTA system — pine-on-amber: AA contrast + distinctive ── */
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-cta bg-amber px-7 py-4 font-display text-base font-extrabold text-pine-deep shadow-cta transition-all duration-200 hover:bg-amber-hover hover:shadow-cta-hover hover:-translate-y-0.5 active:translate-y-0;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-cta border-2 border-pine bg-white px-7 py-4 font-display text-base font-bold text-pine transition-all duration-200 hover:bg-pine hover:text-white;
+}
+
+.btn-ghost-light {
+  @apply inline-flex items-center justify-center gap-2 rounded-cta border-2 border-white/40 px-7 py-4 font-display text-base font-bold text-white transition-all duration-200 hover:border-white hover:bg-white/10;
+}
+
+/* ── Offer price treatment ────────────────────────────── */
+.price-strike {
+  @apply text-white/60 line-through decoration-amber/70 decoration-2;
+}
